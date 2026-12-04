@@ -497,10 +497,7 @@ h1, h2, h3 {
   color: var(--ink-2);
   margin-top: 0.55rem;
 }
-.print figcaption span {
-  font-variant-numeric: tabular-nums;
-  opacity: 0.8;
-}
+.print figcaption span { font-variant-numeric: tabular-nums; }
 .print figcaption span::before { content: "· "; }
 
 /* ---------- contato ---------- */

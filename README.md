@@ -4,8 +4,10 @@ Site pessoal e currículo de João Pedro Pin Porta. HTML, CSS e um pouco de
 JavaScript — nenhum framework, nenhum rastreador, nenhuma requisição a
 terceiros: fontes e fotos saem do próprio domínio.
 
-Duas luzes, escolhidas no cabeçalho e lembradas no navegador: **dia** (padrão) e
-**noite**, que trocam a atmosfera e a fotografia do topo.
+Duas luzes, escolhidas no cabeçalho e lembradas no navegador: **noite** (padrão)
+e **dia**, que trocam a atmosfera e a fotografia do topo. O acento é o amarelo
+do ipê — `--accent` — e tem um valor próprio para cada luz, para manter o
+contraste: `#f2b705` na noite, `#855600` no dia.
 
 ## Estrutura
 

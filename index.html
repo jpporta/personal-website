@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dia">
+<html lang="pt-BR" data-theme="noite">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>João Pedro Pin Porta, engenheiro de software sênior</title>
 <meta name="description" content="Engenheiro de software sênior em Campinas. Hoje na Velozient, cliente Gigawatt AI, e gerente de engenharia na AvodahMed. Fotos de nuvens do meu próprio arquivo.">
 <meta name="author" content="João Pedro Pin Porta">
-<meta name="theme-color" content="#e9eae4">
+<meta name="theme-color" content="#0f1620">
 <link rel="canonical" href="https://www.joaoporta.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="João Pedro Pin Porta, engenheiro de software sênior">
@@ -27,10 +27,9 @@
 /* a luz certa antes do primeiro pixel: sem piscar do dia para a noite */
 (function () {
   try {
+    /* a noite é o padrão do site; a luz do dia fica guardada no navegador */
     var t = localStorage.getItem("jp-luz");
-    if (t !== "dia" && t !== "noite") {
-      t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "noite" : "dia";
-    }
+    if (t !== "dia" && t !== "noite") t = "noite";
     document.documentElement.setAttribute("data-theme", t);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", t === "noite" ? "#0f1620" : "#e9eae4");
@@ -42,7 +41,7 @@
 })();
 </script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=20261204d">
+<link rel="stylesheet" href="styles.css?v=20261204e">
 <link rel="icon" href="assets/cloud.svg" type="image/svg+xml">
 <script type="application/ld+json">
 {
@@ -293,6 +292,6 @@
   <p id="lb-cap"></p>
 </dialog>
 
-<script src="app.js?v=20261204d" defer></script>
+<script src="app.js?v=20261204e" defer></script>
 </body>
 </html>

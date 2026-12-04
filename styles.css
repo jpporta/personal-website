@@ -231,6 +231,7 @@ h1, h2, h3 {
   line-height: 1.32;
   color: var(--ink);
   margin: 0 0 0.55rem;
+  text-wrap: balance;
 }
 
 .hero__employers {
@@ -496,6 +497,11 @@ h1, h2, h3 {
   color: var(--ink-2);
   margin-top: 0.55rem;
 }
+.print figcaption span {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+.print figcaption span::before { content: "· "; }
 
 /* ---------- contato ---------- */
 

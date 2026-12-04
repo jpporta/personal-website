@@ -17,7 +17,7 @@ Duas luzes, escolhidas no cabeçalho e lembradas no navegador: **dia** (padrão)
 ├── app.js              luz do site, menu em telas estreitas, foto ampliada
 ├── fonts/              Newsreader (texto) e Archivo (interface), woff2 self-hosted
 ├── img/                heróis (1700 px), folha de contato g01–g09 em -sm/-lg,
-│                        sobre.webp e contato.webp
+│                        sobre.webp, contato.webp e og.jpg (prévia 1200×630)
 ├── cv/                 currículos em PDF, português e inglês
 ├── assets/cloud.svg    favicon
 ├── robots.txt · sitemap.xml
@@ -65,7 +65,11 @@ reutilize sem pedir.
 ## Imagens e tema
 
 - Cada foto da galeria tem `-sm` (grade) e `-lg` (lightbox), para a foto
-  ampliada abrir em 1800 px em vez de repetir a miniatura.
+  ampliada abrir em 1800 px em vez de repetir a miniatura. As legendas levam
+  mês, ano e hora, como um arquivo.
+- A prévia de link é `img/og.jpg`, 1200×630, com `og:image:width`/`height` e
+  `twitter:card`: WebP e recorte quase quadrado não são confiáveis em LinkedIn e
+  WhatsApp.
 - O tema é aplicado por um `<script>` inline no `<head>`, antes do CSS, para não
   piscar claro e virar escuro. O `nginx.conf` libera exatamente esse script com
   um hash sha256; se o texto do script mudar, o hash precisa mudar junto.

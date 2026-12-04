@@ -13,6 +13,12 @@
   function applyTheme(theme, persist) {
     root.setAttribute("data-theme", theme);
     var dia = theme !== "noite";
+    var ceu = document.querySelector(".hero__sky");
+    if (ceu) {
+      ceu.setAttribute("aria-label", dia
+        ? "Cumulus grandes atrás de um ipê florido, com fios elétricos atravessando o topo do quadro"
+        : "Nuvens altas iluminadas pelo sol baixo, com fios e um poste em silhueta");
+    }
     if (toggle) toggle.setAttribute("aria-pressed", String(!dia));
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", dia ? "#e9eae4" : "#0f1620");

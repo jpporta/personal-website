@@ -249,11 +249,15 @@ h1, h2, h3 {
   animation: drift 38s ease-in-out infinite alternate;
 }
 .hero__plate--dia {
-  background-image: url("img/hero-day.webp");
+  background-image: url("img/hero-day-1400.webp");
+  background-image: -webkit-image-set(url("img/hero-day-1400.webp") 1x, url("img/hero-day.webp") 2x);
+  background-image: image-set(url("img/hero-day-1400.webp") 1x, url("img/hero-day.webp") 2x);
   opacity: 1;
 }
 .hero__plate--dusk {
-  background-image: url("img/hero-night.webp");
+  background-image: url("img/hero-night-1400.webp");
+  background-image: -webkit-image-set(url("img/hero-night-1400.webp") 1x, url("img/hero-night.webp") 2x);
+  background-image: image-set(url("img/hero-night-1400.webp") 1x, url("img/hero-night.webp") 2x);
   opacity: 0;
 }
 [data-theme="noite"] .hero__plate--dia { opacity: 0; }
@@ -325,10 +329,11 @@ h1, h2, h3 {
   margin: 0;
 }
 .hero__go a {
-  color: var(--accent);
+  color: var(--ink-2);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 .hero__go a:hover { color: var(--ink); }
 .hero__go a:first-child {
@@ -704,7 +709,6 @@ h1, h2, h3 {
     max-width: 34rem;
     order: 1;
   }
-  .hero__words::before { display: none; }
   .hero__sky {
     position: relative;
     inset: auto;
@@ -723,6 +727,11 @@ h1, h2, h3 {
 
 @media (max-width: 860px) {
   .nav__cv { display: none; }
+}
+
+/* entre o tablet e o desktop, o nome encosta na nuvem: mais papel sob o texto */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero__wash { background: linear-gradient(to right, var(--paper) 0%, var(--paper) 34%, transparent 64%); }
 }
 
 /* tela larga: o Sobre usa a segunda coluna em vez de deixar um vazio à direita */
@@ -777,6 +786,7 @@ h1, h2, h3 {
   .burger[aria-expanded="true"]::after { transform: translateY(-3px) rotate(-45deg); }
 
   .hero__name { font-size: clamp(2.4rem, 12vw, 3.2rem); }
+  .hero__surname { margin-left: 0; }
   .entry { grid-template-columns: 1fr; gap: 0.4rem; }
   .entry__when { margin-bottom: 0.2rem; }
   .sheet { grid-template-columns: 1fr; }
@@ -787,7 +797,8 @@ h1, h2, h3 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero__words > *,
-  .hero__plate { animation: none; }
+  .hero__plate,
+  .lightbox img { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 

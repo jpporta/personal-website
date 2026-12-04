@@ -35,7 +35,11 @@
     if (meta) meta.setAttribute("content", t === "noite" ? "#0f1620" : "#e9eae4");
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "image";
-    l.href = t === "noite" ? "img/hero-night.webp" : "img/hero-day.webp";
+    l.href = t === "noite" ? "img/hero-night-1400.webp" : "img/hero-day-1400.webp";
+    l.setAttribute("imagesrcset", t === "noite"
+      ? "img/hero-night-1400.webp 1x, img/hero-night.webp 2x"
+      : "img/hero-day-1400.webp 1x, img/hero-day.webp 2x");
+    l.setAttribute("imagesizes", "100vw");
     document.head.appendChild(l);
   } catch (e) { /* sem armazenamento: fica o tema dia */ }
 })();
@@ -252,7 +256,7 @@
         <figure class="print"><button type="button" class="print__btn" data-src="img/g06-lg.webp" data-cap="Sol baixo · set 2026, 17h57"><img src="img/g06-sm.webp" width="900" height="600" loading="lazy" decoding="async" alt="Sol se pondo atrás da linha de árvores, céu em degradê"></button><figcaption>Sol baixo <span>set 2026, 17h57</span></figcaption></figure>
         <figure class="print"><button type="button" class="print__btn" data-src="img/g07-lg.webp" data-cap="Rosa no céu · nov 2026, 18h51"><img src="img/g07-sm.webp" width="900" height="600" loading="lazy" decoding="async" alt="Faixas rosadas de nuvem alta contra o céu do fim de tarde"></button><figcaption>Rosa no céu <span>nov 2026, 18h51</span></figcaption></figure>
         <figure class="print"><button type="button" class="print__btn" data-src="img/g08-lg.webp" data-cap="Sombra e nuvem · out 2026, 14h54"><img src="img/g08-sm.webp" width="900" height="600" loading="lazy" decoding="async" alt="Copa de árvore escura contra nuvens claras e céu azul profundo"></button><figcaption>Sombra e nuvem <span>out 2026, 14h54</span></figcaption></figure>
-        <figure class="print"><button type="button" class="print__btn" data-src="img/g09-lg.webp" data-cap="Ipê-amarelo · out 2026, 13h58"><img src="img/g09-sm.webp" width="900" height="600" loading="lazy" decoding="async" alt="Ipê-amarelo florido contra um céu cinzento de chuva"></button><figcaption>Ipê-amarelo <span>out 2026, 13h58</span></figcaption></figure>
+        <figure class="print"><button type="button" class="print__btn" data-src="img/g09-lg.webp" data-cap="Florada amarela · out 2026, 13h58"><img src="img/g09-sm.webp" width="900" height="600" loading="lazy" decoding="async" alt="Árvore coberta de flores amarelas contra um céu cinzento de chuva"></button><figcaption>Florada amarela <span>out 2026, 13h58</span></figcaption></figure>
       </div>
     </div>
   </section>

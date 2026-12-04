@@ -21,7 +21,8 @@
     }
   }
 
-  var inicio = stored() || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "noite" : "dia");
+  /* o <head> já escolheu o tema antes do CSS; aqui só sincronizamos o botão */
+  var inicio = root.getAttribute("data-theme") === "noite" ? "noite" : "dia";
   applyTheme(inicio, false);
 
   if (toggle) {
@@ -50,16 +51,25 @@
   var menu = document.getElementById("mobile-nav");
 
   if (burger && menu) {
+    var fecharMenu = function () {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      burger.setAttribute("aria-expanded", "false");
+    };
+
     burger.addEventListener("click", function () {
       var abrir = menu.hidden;
       menu.hidden = !abrir;
       burger.setAttribute("aria-expanded", String(abrir));
     });
     menu.addEventListener("click", function (evento) {
-      if (evento.target.tagName === "A") {
-        menu.hidden = true;
-        burger.setAttribute("aria-expanded", "false");
-      }
+      if (evento.target.tagName === "A") fecharMenu();
+    });
+    document.addEventListener("keydown", function (evento) {
+      if (evento.key === "Escape") fecharMenu();
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 640) fecharMenu();
     });
   }
 

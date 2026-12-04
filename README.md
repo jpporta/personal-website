@@ -16,7 +16,8 @@ Duas luzes, escolhidas no cabeçalho e lembradas no navegador: **dia** (padrão)
 ├── styles.css          folha única, com tokens de cor em :root e [data-theme]
 ├── app.js              luz do site, menu em telas estreitas, foto ampliada
 ├── fonts/              Newsreader (texto) e Archivo (interface), woff2 self-hosted
-├── img/                hero-day, hero-night e a série g01–g11 em WebP
+├── img/                heróis (1700 px), folha de contato g01–g09 em -sm/-lg,
+│                        sobre.webp e contato.webp
 ├── cv/                 currículos em PDF, português e inglês
 ├── assets/cloud.svg    favicon
 ├── robots.txt · sitemap.xml
@@ -55,8 +56,20 @@ cada projeto.
 
 ## Sobre as fotografias
 
-Todas as imagens do site são do arquivo pessoal do João, reduzidas para uso na
-web. Elas não são livres: não reutilize sem pedir.
+Todas as imagens do site são do arquivo pessoal do João. Saíram do álbum
+compartilhado do iCloud, em JPEG de 2172–4641 px, e foram recortadas e
+exportadas em WebP: heróis de 1700 px, miniaturas de 900 px para a folha de
+contato e versões de 1800 px para a foto ampliada. Elas não são livres: não
+reutilize sem pedir.
+
+## Imagens e tema
+
+- Cada foto da galeria tem `-sm` (grade) e `-lg` (lightbox), para a foto
+  ampliada abrir em 1800 px em vez de repetir a miniatura.
+- O tema é aplicado por um `<script>` inline no `<head>`, antes do CSS, para não
+  piscar claro e virar escuro. O `nginx.conf` libera exatamente esse script com
+  um hash sha256; se o texto do script mudar, o hash precisa mudar junto.
+- CSS e JS levam `?v=` na URL para furar cache depois de um deploy.
 
 ## Notas
 

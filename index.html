@@ -14,11 +14,28 @@
 <meta property="og:url" content="https://www.joaoporta.com/">
 <meta property="og:image" content="https://www.joaoporta.com/img/hero-day.webp">
 <meta property="og:locale" content="pt_BR">
-<link rel="preload" href="fonts/newsreader-latin-84f4aa1199.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin-b76914c2c4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin-79dc5e1034.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero-day.webp" as="image" media="(prefers-color-scheme: light)">
+<script>
+/* a luz certa antes do primeiro pixel: sem piscar do dia para a noite */
+(function () {
+  try {
+    var t = localStorage.getItem("jp-luz");
+    if (t !== "dia" && t !== "noite") {
+      t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "noite" : "dia";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t === "noite" ? "#0f1620" : "#e9eae4");
+    var l = document.createElement("link");
+    l.rel = "preload"; l.as = "image";
+    l.href = t === "noite" ? "img/hero-night.webp" : "img/hero-day.webp";
+    document.head.appendChild(l);
+  } catch (e) { /* sem armazenamento: fica o tema dia */ }
+})();
+</script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261204b">
 <link rel="icon" href="assets/cloud.svg" type="image/svg+xml">
 <script type="application/ld+json">
 {
@@ -49,9 +66,10 @@
       <a href="#projetos">Projetos</a>
       <a href="#fotografia">Fotografia</a>
       <a href="#contato">Contato</a>
+      <a class="nav__cv" href="cv/joao-porta-cv-en.pdf" download>Resume (EN)</a>
     </nav>
     <div class="top__actions">
-      <button class="theme" type="button" id="theme-toggle" aria-pressed="false" aria-label="Trocar entre luz do dia e luz do fim de tarde">
+      <button class="theme" type="button" id="theme-toggle" aria-pressed="false" aria-label="Trocar entre luz do dia e luz da noite">
         <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
         <svg class="theme__dusk" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 14.3A8.4 8.4 0 0 1 9.7 3.9a8.5 8.5 0 1 0 10.4 10.4Z"/></svg>
       </button>
@@ -64,6 +82,7 @@
     <a href="#projetos">Projetos</a>
     <a href="#fotografia">Fotografia</a>
     <a href="#contato">Contato</a>
+    <a href="cv/joao-porta-cv-en.pdf" download>Resume (EN)</a>
   </nav>
 </header>
 
@@ -73,8 +92,9 @@
     <div class="hero__words">
       <p class="hero__where">Campinas, Brasil</p>
       <h1 class="hero__name">João Pedro<br>Pin Porta</h1>
-      <p class="hero__role">Engenheiro de software e líder técnico.</p>
-      <p class="hero__lede">Escrevo software profissionalmente desde 2019. Hoje sou engenheiro sênior na Velozient, alocado na Gigawatt AI, e sigo como Software Engineer Manager na AvodahMed. Fora do expediente, fotografo o céu quase todo dia; as imagens deste site saem desse arquivo.</p>
+      <p class="hero__role">Engenheiro de software sênior e gerente de engenharia.</p>
+      <p class="hero__employers">Velozient (cliente Gigawatt AI) · AvodahMed</p>
+      <p class="hero__lede">Escrevo software desde 2019, hoje entre dois produtos de saúde e energia nos Estados Unidos. Fora do expediente, fotografo o céu quase todo dia; as imagens deste site saem desse arquivo.</p>
       <p class="hero__go"><a href="#experiencia">Ver a trajetória</a> ou <a href="mailto:jpedro.porta@gmail.com">mandar um e-mail</a>.</p>
     </div>
     <div class="hero__photo">
@@ -89,11 +109,11 @@
       <div class="sobre">
         <p class="lede-p">Comecei em software pelo estágio na MB Labs, em 2019, e não saí mais. De lá para cá passei por front-end de landing page, API de pagamento, microserviço em Kubernetes e plantão de madrugada — e aprendi que a parte difícil quase nunca é a linguagem. É o contrato entre times, a observabilidade, o deploy de sexta-feira.</p>
         <figure class="side-photo">
-          <img src="img/g03.webp" width="552" height="311" loading="lazy" alt="Galhos escuros contra um céu azul profundo">
-          <figcaption>Fim de tarde em Campinas, do meu arquivo.</figcaption>
+          <img src="img/sobre.webp" width="1100" height="733" loading="lazy" decoding="async" alt="Nuvens carregadas cobrindo o céu, com a silhueta de um poste na base">
+          <figcaption>Nuvens de chuva, fim de tarde em Campinas.</figcaption>
         </figure>
-        <p>Hoje divido a semana entre dois produtos de saúde e energia nos Estados Unidos. Na AvodahMed lidero cinco engenheiros numa plataforma de faturamento médico e telemedicina que precisa obedecer à HIPAA; na Gigawatt AI trabalho embarcado no time que constrói software para operações de concessionárias de energia.</p>
-        <p>Gosto de time pequeno, código legível e ferramenta que apaga trabalho repetitivo. Nos últimos anos isso significou bastante automação: GitHub Actions, N8N, agentes de IA e alguns scripts de estimação em Go, como o que imprime minhas notas numa impressora térmica.</p>
+        <p>Hoje meu trabalho é de plataforma, em dois produtos americanos: faturamento médico e telemedicina de um lado, operações de concessionárias de energia do outro. Gosto de time pequeno, código legível e ferramenta que apaga trabalho repetitivo.</p>
+        <p>Nos últimos anos isso significou bastante automação: GitHub Actions, N8N, agentes de IA e alguns projetinhos de estimação (pet projects) em Go, como o que imprime minhas notas numa impressora térmica.</p>
         <p>Falo português nativo, inglês fluente (TOEIC 880) e arranho espanhol e francês.</p>
       </div>
     </div>
@@ -105,25 +125,25 @@
       <ol class="timeline">
 
         <li class="entry">
-          <p class="entry__when">set 2026<br>até hoje</p>
+          <p class="entry__when">set 2026 –<br>hoje</p>
           <div class="entry__body">
-            <h3>Senior Software Engineer</h3>
+            <h3>Engenheiro de software sênior</h3>
             <p class="entry__where">Velozient, cliente Gigawatt AI (remoto)</p>
             <p>Engenharia sênior embarcada no time da Gigawatt AI, que faz software de gestão de interrupções para concessionárias de energia.</p>
           </div>
         </li>
 
         <li class="entry">
-          <p class="entry__when">jun 2024<br>até hoje</p>
+          <p class="entry__when">jun 2024 –<br>hoje</p>
           <div class="entry__body">
-            <h3>Software Engineer Manager</h3>
+            <h3>Gerente de engenharia de software</h3>
             <p class="entry__where">AvodahMed (Texas, Estados Unidos, remoto)</p>
             <p>Lidero cinco engenheiros na plataforma de faturamento médico e telemedicina, em conformidade com HIPAA. Arquitetura de microserviços com Docker e Kubernetes; back-end três vezes mais rápido e 90% menos tempo de deploy manual com GitHub Actions.</p>
           </div>
         </li>
 
         <li class="entry">
-          <p class="entry__when">ago 2023<br>ago 2024</p>
+          <p class="entry__when">ago 2023 –<br>ago 2024</p>
           <div class="entry__body">
             <h3>Engenheiro líder</h3>
             <p class="entry__where">AvodahMed (Texas, Estados Unidos, remoto)</p>
@@ -132,7 +152,7 @@
         </li>
 
         <li class="entry">
-          <p class="entry__when">ago 2022<br>ago 2023</p>
+          <p class="entry__when">ago 2022 –<br>ago 2023</p>
           <div class="entry__body">
             <h3>Engenheiro de software e tech lead</h3>
             <p class="entry__where">Block Nerds (Estados Unidos, remoto)</p>
@@ -141,7 +161,7 @@
         </li>
 
         <li class="entry">
-          <p class="entry__when">set 2021<br>ago 2022</p>
+          <p class="entry__when">set 2021 –<br>ago 2022</p>
           <div class="entry__body">
             <h3>Engenheiro de software</h3>
             <p class="entry__where">Turing.com (Palo Alto, Estados Unidos, remoto)</p>
@@ -150,7 +170,7 @@
         </li>
 
         <li class="entry">
-          <p class="entry__when">mai 2021<br>set 2021</p>
+          <p class="entry__when">mai 2021 –<br>set 2021</p>
           <div class="entry__body">
             <h3>Desenvolvedor fullstack</h3>
             <p class="entry__where">Zoox Smart Data (Rio de Janeiro, remoto)</p>
@@ -159,7 +179,7 @@
         </li>
 
         <li class="entry">
-          <p class="entry__when">nov 2019<br>mai 2021</p>
+          <p class="entry__when">nov 2019 –<br>mai 2021</p>
           <div class="entry__body">
             <h3>Desenvolvedor JavaScript</h3>
             <p class="entry__where">MB Labs Aplicativos (Campinas)</p>
@@ -216,17 +236,15 @@
       <h2 class="sec__title">Fotografia</h2>
       <p class="sec__intro">Nuvens, contraluz e o que aparecer no caminho. Arquivo pessoal, sem edição além do básico.</p>
       <div class="sheet" id="gallery">
-        <figure class="print"><button type="button" class="print__btn" data-src="img/g01.webp" data-cap="Fim de tarde"><img src="img/g01.webp" width="508" height="339" loading="lazy" alt="Sol se pondo atrás da linha de árvores, céu em degradê"></button><figcaption>Fim de tarde</figcaption></figure>
-        <figure class="print"><button type="button" class="print__btn" data-src="img/g02.webp" data-cap="Copa"><img src="img/g02.webp" width="552" height="311" loading="lazy" alt="Copa de árvore em silhueta contra o céu"></button><figcaption>Copa</figcaption></figure>
-        <figure class="print"><button type="button" class="print__btn" data-src="img/g05.webp" data-cap="Manhã clara"><img src="img/g05.webp" width="508" height="339" loading="lazy" alt="Céu claro visto através de galhos com folhas"></button><figcaption>Manhã clara</figcaption></figure>
-        <figure class="print"><button type="button" class="print__btn" data-src="img/g06.webp" data-cap="Palmeira"><img src="img/g06.webp" width="508" height="339" loading="lazy" alt="Palmeira contra um céu azul intenso"></button><figcaption>Palmeira</figcaption></figure>
-        <figure class="print"><button type="button" class="print__btn" data-src="img/g04.webp" data-cap="Azul e verde"><img src="img/g04.webp" width="548" height="314" loading="lazy" alt="Folhagem escura emoldurando um pedaço de céu azul"></button><figcaption>Azul e verde</figcaption></figure>
-        <figure class="print"><button type="button" class="print__btn" data-src="img/g08.webp" data-cap="Sol entre folhas"><img src="img/g08.webp" width="508" height="339" loading="lazy" alt="Sol atravessando a copa das árvores"></button><figcaption>Sol entre folhas</figcaption></figure>
-        <figure class="print"><button type="button" class="print__btn" data-src="img/g09.webp" data-cap="Jardim"><img src="img/g09.webp" width="552" height="311" loading="lazy" alt="Trepadeira florida cobrindo a fachada de uma casa"></button><figcaption>Jardim</figcaption></figure>
-        <figure class="print"><button type="button" class="print__btn" data-src="img/g07.webp" data-cap="Agapanto"><img src="img/g07.webp" width="508" height="339" loading="lazy" alt="Flor de agapanto lilás em primeiro plano"></button><figcaption>Agapanto</figcaption></figure>
-        <figure class="print"><button type="button" class="print__btn" data-src="img/g10.webp" data-cap="Horta"><img src="img/g10.webp" width="508" height="339" loading="lazy" alt="Canteiro com árvores e folhagem sob luz da tarde"></button><figcaption>Horta</figcaption></figure>
-        <figure class="print"><button type="button" class="print__btn" data-src="img/g03.webp" data-cap="Sombra e azul"><img src="img/g03.webp" width="552" height="311" loading="lazy" alt="Galhos escuros contra um céu azul profundo"></button><figcaption>Sombra e azul</figcaption></figure>
-        <figure class="print"><button type="button" class="print__btn" data-src="img/g11.webp" data-cap="Parque"><img src="img/g11.webp" width="508" height="339" loading="lazy" alt="Parque arborizado com gramado e brinquedos ao fundo"></button><figcaption>Parque</figcaption></figure>
+        <figure class="print"><button type="button" class="print__btn" data-src="img/g01-lg.webp" data-cap="Cumulus, meio-dia"><img src="img/g01-sm.webp" width="900" height="600" loading="lazy" decoding="async" alt="Cumulus brancos sobre um céu azul forte, vistos de baixo"></button><figcaption>Cumulus, meio-dia</figcaption></figure>
+        <figure class="print"><button type="button" class="print__btn" data-src="img/g02-lg.webp" data-cap="Frente fria"><img src="img/g02-sm.webp" width="900" height="600" loading="lazy" decoding="async" alt="Banco de nuvens cinzentas abrindo para um pedaço de céu azul"></button><figcaption>Frente fria</figcaption></figure>
+        <figure class="print"><button type="button" class="print__btn" data-src="img/g03-lg.webp" data-cap="Sobre o telhado"><img src="img/g03-sm.webp" width="900" height="600" loading="lazy" decoding="async" alt="Cumulus ao lado de um telhado, no fim da tarde"></button><figcaption>Sobre o telhado</figcaption></figure>
+        <figure class="print"><button type="button" class="print__btn" data-src="img/g04-lg.webp" data-cap="Prata"><img src="img/g04-sm.webp" width="900" height="600" loading="lazy" decoding="async" alt="Nuvens prateadas e escuras no fim de tarde, com o sol por trás"></button><figcaption>Prata</figcaption></figure>
+        <figure class="print"><button type="button" class="print__btn" data-src="img/g05-lg.webp" data-cap="Azul de inverno"><img src="img/g05-sm.webp" width="900" height="600" loading="lazy" decoding="async" alt="Céu azul profundo com duas nuvens pequenas e folhas de palmeira na base"></button><figcaption>Azul de inverno</figcaption></figure>
+        <figure class="print"><button type="button" class="print__btn" data-src="img/g06-lg.webp" data-cap="Sol baixo"><img src="img/g06-sm.webp" width="900" height="600" loading="lazy" decoding="async" alt="Sol se pondo atrás da linha de árvores, céu em degradê"></button><figcaption>Sol baixo</figcaption></figure>
+        <figure class="print"><button type="button" class="print__btn" data-src="img/g07-lg.webp" data-cap="Rosa no céu"><img src="img/g07-sm.webp" width="900" height="600" loading="lazy" decoding="async" alt="Faixas rosadas de nuvem alta contra o céu do fim de tarde"></button><figcaption>Rosa no céu</figcaption></figure>
+        <figure class="print"><button type="button" class="print__btn" data-src="img/g08-lg.webp" data-cap="Sombra e nuvem"><img src="img/g08-sm.webp" width="900" height="600" loading="lazy" decoding="async" alt="Copa de árvore escura contra nuvens claras e céu azul profundo"></button><figcaption>Sombra e nuvem</figcaption></figure>
+        <figure class="print"><button type="button" class="print__btn" data-src="img/g09-lg.webp" data-cap="Contraluz"><img src="img/g09-sm.webp" width="900" height="600" loading="lazy" decoding="async" alt="Folhas verdes em contraluz contra um céu claro"></button><figcaption>Contraluz</figcaption></figure>
       </div>
     </div>
   </section>
@@ -235,7 +253,7 @@
     <div class="wrap contato">
       <div class="contato__words">
         <h2 class="sec__title">Contato</h2>
-        <p class="contato__lede">Times de engenharia, arquitetura, automação — ou uma boa indicação de leitura. Respondo em português e inglês.</p>
+        <p class="contato__lede">Aberto a conversas sobre liderança técnica, arquitetura e automação, e a boas indicações de leitura. Respondo em português e inglês.</p>
         <p class="contato__mail"><a href="mailto:jpedro.porta@gmail.com">jpedro.porta@gmail.com</a></p>
         <ul class="contato__links">
           <li><a href="https://www.linkedin.com/in/jpporta/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -245,7 +263,7 @@
         </ul>
       </div>
       <div class="contato__photo">
-        <img src="img/g02.webp" width="552" height="311" loading="lazy" alt="Silhueta de árvore contra o céu claro">
+        <img src="img/contato.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Campinas vista de cima, prédios sob nuvens altas">
       </div>
     </div>
   </section>
@@ -266,6 +284,6 @@
   <p id="lb-cap"></p>
 </dialog>
 
-<script src="app.js" defer></script>
+<script src="app.js?v=20261204b" defer></script>
 </body>
 </html>

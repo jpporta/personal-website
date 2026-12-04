@@ -74,6 +74,9 @@ reutilize sem pedir.
   piscar claro e virar escuro. O `nginx.conf` libera exatamente esse script com
   um hash sha256; se o texto do script mudar, o hash precisa mudar junto.
 - CSS e JS levam `?v=` na URL para furar cache depois de um deploy.
+- Cache é definido com `expires`, nunca com `add_header` dentro de `location`:
+  um `add_header` local faz o nginx parar de herdar o CSP e os demais
+  cabeçalhos de segurança do servidor.
 
 ## Notas
 

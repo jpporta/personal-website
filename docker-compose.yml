@@ -1,0 +1,24 @@
+# Site estático do joaoporta.com
+# Build: docker compose up -d --build
+services:
+  site:
+    build: .
+    image: joaoporta-site:latest
+    container_name: joaoporta-site
+    restart: unless-stopped
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=web"
+      # router HTTPS (o entrypoint web já redireciona para https no traefik.yml)
+      - "traefik.http.routers.joaoporta.rule=Host(`joaoporta.com`) || Host(`www.joaoporta.com`)"
+      - "traefik.http.routers.joaoporta.entrypoints=websecure"
+      - "traefik.http.routers.joaoporta.tls=true"
+      - "traefik.http.routers.joaoporta.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.joaoporta.middlewares=secure-headers@file"
+      - "traefik.http.services.joaoporta.loadbalancer.server.port=80"
+
+networks:
+  web:
+    external: true
